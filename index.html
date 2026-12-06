@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vedra</title>
+<title>Vedra – Hvar er besta veðrið á Íslandi?</title>
+<meta name="description" content="Vedra sýnir á korti hvar veðrið er best á Íslandi næstu daga fyrir útilegu, fjallgöngu, gönguleiðir, golf, sund, veiði, hjól, skíði og fleira. Byggt á spám frá Open-Meteo og Veðurstofu Íslands.">
+<link rel="canonical" href="https://vedra.is/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#16324f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vedra">
+<meta property="og:locale" content="is_IS">
+<meta property="og:url" content="https://vedra.is/">
+<meta property="og:title" content="Vedra – Hvar er besta veðrið á Íslandi?">
+<meta property="og:description" content="Kort sem sýnir hvar veðrið er best á Íslandi næstu daga, eftir því hvað þú ætlar að gera.">
+<meta property="og:image" content="https://vedra.is/vedra_deilimynd.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vedra","alternateName":["vedra.is","Veðra"],"url":"https://vedra.is/","inLanguage":"is","description":"Kort sem sýnir hvar veðrið er best á Íslandi næstu daga fyrir útivist."}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20%3E%0A%20%20%3Ctitle%3EVedra%3C/title%3E%0A%20%20%3Ccircle%20cx%3D%2235%22%20cy%3D%2212%22%20r%3D%225.2%22%20fill%3D%22%23f5b700%22/%3E%0A%20%20%3Cpath%20d%3D%22M2.5%2041%20L18%2014.5%20L25.2%2026.5%20L30.4%2018.5%20L45.5%2041%20Z%22%20fill%3D%22%2316324f%22/%3E%0A%20%20%3Cpath%20d%3D%22M18%2014.5%20L21.9%2021.2%20L19.2%2019.8%20L16.9%2021.6%20L14.6%2020.6%20Z%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Cpath%20d%3D%22M3.5%2031.5%20C%2012.5%2027.2%2C%2019.5%2033.6%2C%2028.8%2029.2%20C%2034.8%2026.4%2C%2037.2%2020.6%2C%2033.2%2018.8%20C%2030.4%2017.6%2C%2028.4%2020.4%2C%2030.4%2022.4%22%20fill%3D%22none%22%20stroke%3D%22%2300b4d8%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%3C/svg%3E%0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
@@ -750,6 +765,7 @@ details .likan small{color:var(--muted)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
+<noscript><div style="padding:24px;max-width:640px;font:16px/1.5 sans-serif"><h1>Vedra – Hvar er besta veðrið á Íslandi?</h1><p>Vedra er íslenskt veðurkort sem sýnir hvar veðrið verður best næstu daga, eftir því hvað þú ætlar að gera: útilega, fjallganga, gönguleiðir, golf, sund, veiði, hjólreiðar, gönguskíði, útihlaup og fleira. Spárnar koma frá Open-Meteo og Veðurstofu Íslands.</p><p>Kveiktu á JavaScript til að nota kortið.</p></div></noscript>
 <header>
   <div class="topp">
     <h1 class="vm-h1"><a href="./" class="vorumerki" onclick="event.preventDefault();location.reload()" aria-label="Vedra"><span class="vm-merki"><svg class="merki" viewBox="0 0 48 48" aria-hidden="true"><circle cx="35" cy="12" r="5.2" class="m-sol"/><path class="m-fjall" d="M2.5 41 L18 14.5 L25.2 26.5 L30.4 18.5 L45.5 41 Z"/><path class="m-snjor" d="M18 14.5 L21.9 21.2 L19.2 19.8 L16.9 21.6 L14.6 20.6 Z"/><path class="m-vindur" d="M3.5 31.5 C 12.5 27.2, 19.5 33.6, 28.8 29.2 C 34.8 26.4, 37.2 20.6, 33.2 18.8 C 30.4 17.6, 28.4 20.4, 30.4 22.4"/></svg><span class="vm-ar" aria-hidden="true">2026</span></span><span class="vm-texti"><span class="vm-nafn">Vedra</span><span class="vm-slagord" data-i18n="slagord">Þitt veður. Þitt ævintýri.</span></span></a></h1>
@@ -823,7 +839,7 @@ details .likan small{color:var(--muted)}
 const I18N = {
 is:{nafn:'Íslenska',dat:true,dec:',',kl:h=>`kl. ${h}`,klS:h=>`${h}`,dags:(wd,d,m)=>`${wd} ${d}.${m}.`,allan:'allan sólarhringinn',til:'til',
 vd:['sun.','mán.','þri.','mið.','fim.','fös.','lau.'],q:['„','“'],
-titill:'Besti staðurinn',saekja:'Sækja nýjustu spá',saeki:'Sæki spá…',sott:'Spá sótt kl. {t}',gildir:', gildir {b}',
+titill:'Vedra',saekja:'Sækja nýjustu spá',saeki:'Sæki spá…',sott:'Spá sótt kl. {t}',gildir:', gildir {b}',
 hvad:'Hvað ætlarðu að gera?',dagur:'Dagur',kortAria:'Kort af Íslandi með bestu stöðum',idag:'Í dag',amorgun:'Á morgun',
 stillingar:'Stillingar',fjoldi:'Fjöldi punkta',likonBreyting:'Breytingar á líkönum taka gildi þegar þú sækir spá næst.',
 landslag:'Landslag',loftmynd:'Loftmynd',litareitir:'Litareitir',sidra:'Síðra',betra:'Betra',minni:'Minni',meiri:'Meiri',kortagrunnur:'Kortagrunnur',
@@ -883,7 +899,7 @@ hvernig:`<h2>Hvernig virkar þetta</h2>
 
 en:{nafn:'English',dec:'.',kl:h=>`${h}:00`,klS:h=>`${h}:00`,dags:(wd,d,m)=>`${wd} ${d}/${m}`,allan:'all day',til:'to',
 vd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],q:['“','”'],
-titill:'Besti staðurinn',saekja:'Get latest forecast',saeki:'Fetching forecast…',sott:'Forecast fetched at {t}',gildir:', valid {b}',
+titill:'Vedra',saekja:'Get latest forecast',saeki:'Fetching forecast…',sott:'Forecast fetched at {t}',gildir:', valid {b}',
 hvad:'What are you planning?',dagur:'Day',kortAria:'Map of Iceland with the best places',idag:'Today',amorgun:'Tomorrow',
 stillingar:'Settings',fjoldi:'Number of points',likonBreyting:'Model changes take effect the next time you fetch the forecast.',
 landslag:'Terrain',loftmynd:'Satellite',litareitir:'Colour cells',sidra:'Worse',betra:'Better',minni:'Lower',meiri:'Higher',kortagrunnur:'Base map',
@@ -953,7 +969,7 @@ hvernig:`<h2>How it works</h2>
 
 da:{nafn:'Dansk',dec:',',kl:h=>`kl. ${h}`,klS:h=>`${h}`,dags:(wd,d,m)=>`${wd} ${d}.${m}.`,allan:'hele døgnet',til:'til',
 vd:['søn.','man.','tir.','ons.','tor.','fre.','lør.'],q:['»','«'],
-titill:'Besti staðurinn',saekja:'Hent nyeste prognose',saeki:'Henter prognose…',sott:'Prognose hentet kl. {t}',gildir:', gælder {b}',
+titill:'Vedra',saekja:'Hent nyeste prognose',saeki:'Henter prognose…',sott:'Prognose hentet kl. {t}',gildir:', gælder {b}',
 hvad:'Hvad har du tænkt dig at lave?',dagur:'Dag',kortAria:'Kort over Island med de bedste steder',idag:'I dag',amorgen:'I morgen',amorgun:'I morgen',
 stillingar:'Indstillinger',fjoldi:'Antal punkter',likonBreyting:'Ændringer af modeller træder i kraft, næste gang du henter prognosen.',
 landslag:'Terræn',loftmynd:'Luftfoto',litareitir:'Farvefelter',sidra:'Dårligere',betra:'Bedre',minni:'Mindre',meiri:'Større',kortagrunnur:'Baggrundskort',
@@ -1023,7 +1039,7 @@ hvernig:`<h2>Sådan virker det</h2>
 
 sv:{nafn:'Svenska',dec:',',kl:h=>`kl. ${h}`,klS:h=>`${h}`,dags:(wd,d,m)=>`${wd} ${d}/${m}`,allan:'hela dygnet',til:'till',
 vd:['sön','mån','tis','ons','tors','fre','lör'],q:['”','”'],
-titill:'Besti staðurinn',saekja:'Hämta senaste prognos',saeki:'Hämtar prognos…',sott:'Prognos hämtad kl. {t}',gildir:', gäller {b}',
+titill:'Vedra',saekja:'Hämta senaste prognos',saeki:'Hämtar prognos…',sott:'Prognos hämtad kl. {t}',gildir:', gäller {b}',
 hvad:'Vad tänker du göra?',dagur:'Dag',kortAria:'Karta över Island med de bästa platserna',idag:'I dag',amorgun:'I morgon',
 stillingar:'Inställningar',fjoldi:'Antal punkter',likonBreyting:'Ändringar av modeller gäller nästa gång du hämtar prognosen.',
 landslag:'Terräng',loftmynd:'Flygfoto',litareitir:'Färgrutor',sidra:'Sämre',betra:'Bättre',minni:'Lägre',meiri:'Högre',kortagrunnur:'Bakgrundskarta',
@@ -1093,7 +1109,7 @@ hvernig:`<h2>Så fungerar det</h2>
 
 pl:{nafn:'Polski',dec:',',kl:h=>`godz. ${h}`,klS:h=>`${h}`,dags:(wd,d,m)=>`${wd} ${d}.${m}`,allan:'cała doba',til:'do',
 vd:['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],q:['„','”'],
-titill:'Besti staðurinn',saekja:'Pobierz najnowszą prognozę',saeki:'Pobieranie prognozy…',sott:'Prognoza pobrana o {t}',gildir:', obowiązuje {b}',
+titill:'Vedra',saekja:'Pobierz najnowszą prognozę',saeki:'Pobieranie prognozy…',sott:'Prognoza pobrana o {t}',gildir:', obowiązuje {b}',
 hvad:'Co planujesz?',dagur:'Dzień',kortAria:'Mapa Islandii z najlepszymi miejscami',idag:'Dziś',amorgun:'Jutro',
 stillingar:'Ustawienia',fjoldi:'Liczba punktów',likonBreyting:'Zmiany modeli zaczną obowiązywać przy następnym pobraniu prognozy.',
 landslag:'Teren',loftmynd:'Satelita',litareitir:'Kolorowe pola',sidra:'Gorzej',betra:'Lepiej',minni:'Niższe',meiri:'Wyższe',kortagrunnur:'Mapa podkładowa',
@@ -1163,7 +1179,7 @@ hvernig:`<h2>Jak to działa</h2>
 
 fr:{nafn:'Français',dec:',',kl:h=>`${h} h`,klS:h=>`${h} h`,dags:(wd,d,m)=>`${wd} ${d}/${m}`,allan:'toute la journée',til:'à',
 vd:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],q:['« ',' »'],
-titill:'Besti staðurinn',saekja:'Obtenir la dernière prévision',saeki:'Récupération de la prévision…',sott:'Prévision récupérée à {t}',gildir:', valable {b}',
+titill:'Vedra',saekja:'Obtenir la dernière prévision',saeki:'Récupération de la prévision…',sott:'Prévision récupérée à {t}',gildir:', valable {b}',
 hvad:'Que prévoyez-vous de faire ?',dagur:'Jour',kortAria:'Carte de l’Islande avec les meilleurs endroits',idag:'Aujourd’hui',amorgun:'Demain',
 stillingar:'Paramètres',fjoldi:'Nombre de points',likonBreyting:'Les changements de modèles prennent effet la prochaine fois que vous récupérez la prévision.',
 landslag:'Relief',loftmynd:'Satellite',litareitir:'Cases colorées',sidra:'Moins bien',betra:'Mieux',minni:'Plus faible',meiri:'Plus élevé',kortagrunnur:'Fond de carte',
@@ -1233,7 +1249,7 @@ hvernig:`<h2>Fonctionnement</h2>
 
 zh:{nafn:'中文',dec:'.',sep:'，',kl:h=>`${h}:00`,klS:h=>`${h}:00`,dags:(wd,d,m)=>`${m}月${d}日 ${wd}`,allan:'全天',til:'至',
 vd:['周日','周一','周二','周三','周四','周五','周六'],q:['“','”'],
-titill:'Besti staðurinn',saekja:'获取最新预报',saeki:'正在获取预报…',sott:'预报获取于 {t}',gildir:'，适用时间 {b}',
+titill:'Vedra',saekja:'获取最新预报',saeki:'正在获取预报…',sott:'预报获取于 {t}',gildir:'，适用时间 {b}',
 hvad:'你打算做什么？',dagur:'日期',kortAria:'标有最佳地点的冰岛地图',idag:'今天',amorgun:'明天',
 stillingar:'设置',fjoldi:'地点数量',likonBreyting:'模型更改将在下次获取预报时生效。',
 landslag:'地形',loftmynd:'卫星',litareitir:'彩色网格',sidra:'较差',betra:'较好',minni:'较低',meiri:'较高',kortagrunnur:'底图',
@@ -1303,7 +1319,7 @@ hvernig:`<h2>使用说明</h2>
 
 es:{nafn:'Español',dec:',',kl:h=>`${h}:00`,klS:h=>`${h}:00`,dags:(wd,d,m)=>`${wd} ${d}/${m}`,allan:'todo el día',til:'a',
 vd:['dom.','lun.','mar.','mié.','jue.','vie.','sáb.'],q:['«','»'],
-titill:'Besti staðurinn',saekja:'Obtener la última previsión',saeki:'Obteniendo previsión…',sott:'Previsión obtenida a las {t}',gildir:', válida {b}',
+titill:'Vedra',saekja:'Obtener la última previsión',saeki:'Obteniendo previsión…',sott:'Previsión obtenida a las {t}',gildir:', válida {b}',
 hvad:'¿Qué tienes pensado hacer?',dagur:'Día',kortAria:'Mapa de Islandia con los mejores lugares',idag:'Hoy',amorgun:'Mañana',
 stillingar:'Ajustes',fjoldi:'Número de puntos',likonBreyting:'Los cambios de modelos se aplican la próxima vez que obtengas la previsión.',
 landslag:'Relieve',loftmynd:'Satélite',litareitir:'Celdas de color',sidra:'Peor',betra:'Mejor',minni:'Menor',meiri:'Mayor',kortagrunnur:'Mapa base',
@@ -2355,7 +2371,7 @@ function synaKynningar(){const svaedi=document.querySelector('.kynningar-svaedi'
     v.addEventListener('loadedmetadata',()=>{const d=Math.round(v.duration);if(Number.isFinite(d)&&d>0)l.textContent='▶ '+Math.floor(d/60)+':'+String(d%60).padStart(2,'0');});
     (async()=>{for(const n of kvNofn(f.dataset.skra)){try{const r=await fetch(n,{method:'HEAD',cache:'no-cache'});if(r.ok){v.src=n;f.hidden=false;return;}}catch{}}
       f.remove();if(svaedi&&!svaedi.querySelector('.kynning'))svaedi.remove();})();});}
-const VEDRA_UTGAFA='2026-10-31e';try{console.info('Vedra útgáfa',VEDRA_UTGAFA);document.documentElement.dataset.utgafa=VEDRA_UTGAFA;}catch{}
+const VEDRA_UTGAFA='2026-12-06a';try{console.info('Vedra útgáfa',VEDRA_UTGAFA);document.documentElement.dataset.utgafa=VEDRA_UTGAFA;}catch{}
 let LANG=(()=>{try{const l=JSON.parse(localStorage.getItem('bs:mal'));if(I18N[l])return l;}catch{}return 'is';})();
 const L_=()=>I18N[LANG];
 const t=(k,v={})=>{const s=L_()[k]??I18N.is[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,n)=>v[n]??''):s;};
